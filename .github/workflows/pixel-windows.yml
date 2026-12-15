@@ -68,6 +68,7 @@ jobs:
           srv = os.environ["RENDEZVOUS_SERVER"]
           key = os.environ["RS_PUB_KEY"]
           s = s.replace("pub const RENDEZVOUS_SERVERS: &[&str] = &[\"rs-ny.rustdesk.com\"];", f"pub const RENDEZVOUS_SERVERS: &[&str] = &[\"{srv}\"];")
+          s = s.replace("pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new(\"\".to_owned());", f"pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new(\"{srv}\".to_owned());")
           s = s.replace("pub const RS_PUB_KEY: &str = \"OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=\";", f"pub const RS_PUB_KEY: &str = \"{key}\";")
           assert srv in s and key in s, "Patch failed!"
           p.write_text(s, encoding="utf-8")
